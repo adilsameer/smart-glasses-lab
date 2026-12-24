@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+backend/models/*
+.gradle/
+build/
+local.properties
+.kotlin/
+.idea/
+.DS_Store
+.run/
+.playwright-mcp/

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<title>Smart Glasses Lab</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%232f6bff' stroke='white' stroke-width='2'/></svg>">
+<style>
+  @font-face { font-family:Hanken; src:url(/font.ttf); font-weight:100 900 }
+  :root { color-scheme:dark; --bg:#0b0b0c; --raise:#1c1c1f; --dim:#a3a3aa; --ink:#111113; --soft:#62626a; --ok:#5fe0a5; --blue:#2f6bff }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:#fff; font:16px/1.5 Hanken,system-ui,sans-serif; height:100vh; min-height:520px; padding:20px; display:grid; grid-template-rows:auto minmax(0,1fr); gap:16px }
+  header { display:flex; align-items:center; justify-content:space-between; gap:16px }
+  h1 { font-size:20px; font-weight:600; margin:0; display:flex; align-items:center; gap:12px }
+  .pill { display:flex; align-items:center; gap:9px; background:var(--raise); border-radius:99px; padding:8px 16px; font-size:15px }
+  .pill i { width:9px; height:9px; border-radius:50%; background:var(--dim) } .pill.on i { background:var(--ok) }
+  .orb { border-radius:50%; background:
+      radial-gradient(circle at 34% 24%, #fff6 0, #fff0 26%),
+      radial-gradient(circle at 50% 50%, #0000 58%, #000c 72%),
+      linear-gradient(118deg, #09090b 26%, #7a2a0a 36%, #ff8a2a 43%, #fff1c9 48%, #bfe9ff 53%, #2f6bff 60%, #0a0f2a 70%, #09090b 82%);
+      box-shadow:0 0 0 2px #fff }
+  h1 .orb { width:26px; height:26px }
+  main { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(320px,1fr); gap:6px }
+  .card { border-radius:36px; overflow:hidden; background:#fff; color:var(--ink); min-width:0; min-height:0 }
+  .view { position:relative; background:#161618; display:grid; place-items:center }
+  .idle .view { background:radial-gradient(circle at 12% 40%, #c9f0f5, #0000 48%), radial-gradient(circle at 88% 42%, #ffd3d8, #0000 48%), #fff }
+  .idle .frame, main:not(.idle) .view > .orb { display:none }
+  .view > .orb { width:min(34vh,300px); aspect-ratio:1; box-shadow:0 0 0 3px #fff, 0 24px 60px #0003 }
+  .frame { position:absolute; inset:0; display:grid; place-content:center; container-type:size }
+  .frame div { position:relative } .frame img { display:block; width:min(100cqw,100cqh*var(--shape,.5625)); height:auto }
+  .mark { position:absolute; width:30px; height:30px; margin:-15px; border-radius:50%; background:var(--blue); border:3px solid #fff; box-shadow:0 0 0 2px #0006; color:#fff; font-size:14px; font-weight:600; display:grid; place-items:center; line-height:1 }
+  .mark.looking::after { content:""; position:absolute; inset:-13px; border-radius:50%; background:conic-gradient(#fff calc(var(--done)*100%), #0006 0); mask:radial-gradient(closest-side, #0000 calc(100% - 6px), #000 calc(100% - 5px)) }
+  .mark b { position:absolute; top:34px; background:#fff; color:var(--ink); border-radius:99px; padding:6px 13px; font-size:17px; white-space:nowrap }
+  .total { padding:40px 48px; display:flex; flex-direction:column; justify-content:center; overflow-y:auto }
+  #count { font-size:min(38vh,24vw); line-height:.86; font-weight:650; letter-spacing:-.055em; font-variant-numeric:tabular-nums }
+  .idle #count { color:#c4c4ca }
+  #label { font-size:clamp(28px,3.4vw,52px); line-height:1.1; font-weight:600; letter-spacing:-.025em; margin-top:28px }
+  #answer { font-size:clamp(20px,2.2vw,32px); line-height:1.2; font-weight:600; margin-top:20px; align-self:flex-start; background:var(--blue); color:#fff; border-radius:99px; padding:10px 24px }
+  #answer:empty { display:none }
+  #peak { font-size:20px; color:var(--soft); margin-top:12px }
+  form { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:32px }
+  button, select, label { font:inherit; font-size:17px; min-height:48px; border-radius:99px; padding:0 22px; border:0; background:#eeeef1; color:var(--ink) }
+  button { background:var(--ink); color:#fff; font-weight:600; cursor:pointer } label { display:flex; align-items:center; gap:10px }
+  :focus-visible { outline:3px solid var(--blue); outline-offset:2px }
+  #trouble { color:#b3261e; margin:12px 0 0 } #trouble:empty { display:none }
+  @media (max-width:760px) { body { padding:12px } main { grid-template-columns:none; grid-template-rows:minmax(0,1fr) auto } .total { padding:24px } #count { font-size:120px } #label { margin-top:12px } }
+</style>
+<header><h1><span class="orb"></span>Smart Glasses Lab</h1><span class="pill" id="pill"><i></i><span id="status" role="status">Connecting</span></span></header>
+<main class="idle" id="main">
+  <section class="card view">
+    <span class="orb"></span>
+    <div class="frame"><div><img id="photo" alt="View from the glasses"><span id="marks"></span></div></div>
+  </section>
+  <section class="card total">
+    <div id="count">–</div>
+    <div id="label">Waiting for the glasses</div>
+    <div id="peak"></div>
+    <div id="answer" aria-live="polite"></div>
+    <form id="controls">
+      <button type="button" id="webcam">Use my webcam</button>
+      <select id="skill" aria-label="Skill"><option value="">Count people</option></select>
+      <label><input type="checkbox" id="blur"> Blur faces</label>
+    </form>
+    <p id="trouble" role="alert"></p>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let shown = 0, newest = null;
+// Marks wait for their own picture, so they never sit on the one before.
+$("photo").onload = () => {
+  const shape = $("photo").naturalWidth / $("photo").naturalHeight;
+  $("photo").style.setProperty("--shape", shape);
+  mark(newest, shape);
+};
+
+function draw({live, peak}) {
+  $("main").classList.toggle("idle", !live);
+  $("pill").classList.toggle("on", !!live);
+  $("status").textContent = live ? "Live" : "Glasses not connected";
+  $("count").textContent = live ? live.count : "–";
+  $("label").textContent = !live ? "Waiting for the glasses" : live.count === 1 ? "person in view" : "people in view";
+  $("peak").textContent = peak ? `Most at once: ${peak.count}, at ${new Date(peak.time * 1000).toLocaleTimeString([], {timeStyle:"short"})}` : "";
+  $("answer").textContent = live?.answer?.text ?? "";
+  if (!live || live.time === shown) return;
+  shown = live.time;
+  newest = live;
+  $("photo").src = "/live.jpg?t=" + live.time;
+}
+
+function mark(live, shape) {
+  $("marks").replaceChildren(...live.people.map(({box, number, age}) => {
+    const mark = document.createElement("span"); mark.className = "mark"; mark.textContent = number ?? "";
+    if (number && live.looking?.number === number) { mark.classList.add("looking"); mark.style.setProperty("--done", live.looking.progress); }
+    if (age) mark.append(Object.assign(document.createElement("b"), {textContent: age}));
+    const [left, top, width, height] = box;
+    mark.style.left = (left + width / 2) * 100 + "%"; mark.style.top = (top + Math.min(height, width * shape) * .5) * 100 + "%";
+    return mark;
+  }));
+}
+
+async function poll() {
+  let wait = 700;
+  try { const state = await (await fetch("/state")).json(); draw(state); if (state.live) wait = 200; }
+  catch { draw({}); $("status").textContent = "Backend is not running"; }
+  setTimeout(poll, wait);
+}
+poll();
+
+// The webcam stands in for the glasses, so this page works without the Android app.
+const video = Object.assign(document.createElement("video"), {muted:true, playsInline:true});
+const canvas = document.createElement("canvas");
+let stream = null;
+fetch("/skills").then(r => r.json()).then(all => {
+  for (const [name, label] of Object.entries(all.all)) $("skill").add(new Option(label, name));
+  $("skill").value = all.chosen; $("blur").checked = all.blur;
+});
+// Video from the glasses uses these choices too.
+$("controls").onchange = () => {
+  const body = new FormData();
+  body.append("skill", $("skill").value); body.append("blur", $("blur").checked);
+  fetch("/choose", {method:"POST", body}).catch(() => $("trouble").textContent = "Backend is not running");
+};
+$("controls").onsubmit = e => e.preventDefault();
+
+$("webcam").onclick = async () => {
+  if (stream) return stop();
+  $("trouble").textContent = "";
+  try { stream = await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280}, height:{ideal:720}}}); }
+  catch { $("trouble").textContent = "The webcam isn't available. Allow it in your browser, and close other apps that are using it."; return; }
+  $("webcam").textContent = "Stop webcam";
+  video.srcObject = stream;
+  await video.play();
+  let said = 0;
+  while (stream) {
+    canvas.width = video.videoWidth; canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0);
+    const body = new FormData();
+    body.append("image", await new Promise(done => canvas.toBlob(done, "image/jpeg", .85)), "frame.jpg");
+    body.append("skill", $("skill").value); body.append("blur", $("blur").checked);
+    try {
+      const reply = await fetch("/count", {method:"POST", body}), result = await reply.json();
+      if (!reply.ok) throw Error(result.detail);
+      $("trouble").textContent = "";
+      if (result.answer && result.answer.time !== said) { said = result.answer.time; speechSynthesis.speak(new SpeechSynthesisUtterance(result.answer.text)); }
+    } catch (e) { $("trouble").textContent = e.message; await new Promise(r => setTimeout(r, 1000)); }
+  }
+};
+function stop() { stream.getTracks().forEach(t => t.stop()); stream = null; $("webcam").textContent = "Use my webcam"; }
+</script>
+</html>
