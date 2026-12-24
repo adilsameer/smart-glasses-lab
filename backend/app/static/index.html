@@ -42,6 +42,7 @@
   button, select, label { font:inherit; font-size:17px; min-height:48px; border-radius:99px; padding:0 22px; border:0; background:#eeeef1; color:var(--ink) }
   button { background:var(--ink); color:#fff; font-weight:600; cursor:pointer } label { display:flex; align-items:center; gap:10px }
   :focus-visible { outline:3px solid var(--blue); outline-offset:2px }
+  #note { font-size:16px; color:var(--soft); margin:24px 0 0; max-width:34em } #note a { color:var(--ink) }
   #trouble { color:#b3261e; margin:12px 0 0 } #trouble:empty { display:none }
   @media (max-width:760px) { body { padding:12px } main { grid-template-columns:none; grid-template-rows:minmax(0,1fr) auto } .total { padding:24px } #count { font-size:120px } #label { margin-top:12px } }
 </style>
@@ -62,6 +63,7 @@
       <label><input type="checkbox" id="blur"> Blur faces</label>
     </form>
     <p id="trouble" role="alert"></p>
+    <p id="note">Age is only a guess. There's no name search in this project. <a href="https://www.unface.tech/?from=lab" target="_blank" rel="noopener">Worried about your own photos?</a></p>
   </section>
 </main>
 <script>

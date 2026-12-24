@@ -1,25 +1,81 @@
-> [!IMPORTANT]
-> **This project does not identify people, and it never will.** It has no face search, no name lookup and no face database. [Meta's developer policy](https://wearables.developer.meta.com/acceptable-use-policy/) doesn't allow identifying people by their face either.
->
-> Only guess the age of someone who has agreed to it, and tell people in the room that a camera is running. Never cover the capture light on your glasses. An age guess is how old someone *looks*: never use it to decide anything about a person.
+<p align="center">
+  <a href="docs/smart-glasses-intro.mp4"><img src="docs/intro.gif" alt="A 15-second simulation with an AI-made woman. Someone in Meta glasses looks at her, and a made-up name, job and town appear, then get blacked out. It ends with: Is your face out there? unface.tech" width="800"></a>
+</p>
 
 <h1 align="center">Smart Glasses Lab</h1>
 
 <p align="center">
-  <b>Build AI for smart glasses. No glasses needed.</b><br>
-  Test on your webcam, write a new skill in 5 lines of Python, then run it on live video from Meta Ray-Ban glasses.
+  <b>What if someone's glasses could find your name?</b><br>
+  Today, almost anyone can build that. So I stopped one step before it, and built a way to fight back.
 </p>
 
 <p align="center">
-  <img src="docs/demo.gif" alt="Numbered dots follow people in view, a ring fills around one of them, and an answer appears" width="400">
+  <img src="docs/intro.jpg" alt="A simulation of the view through Meta glasses. A red outline follows an AI-made woman's face, and labels show a made-up name, a job and 6 public photos. The text says: What if glasses could find your name?" width="800"><br>
+  <sub>A simulation with an AI-made face and a made-up name. This project has no name search: it only guesses an age range or a shirt colour.</sub>
 </p>
 
 <p align="center">
-  <a href="#try-it-in-your-browser">Try it</a> ·
-  <a href="#write-your-own-skill">Write a skill</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#how-to-protect-yourself">Protect yourself</a>
+  <a href="#this-can-already-happen">What can happen</a> ·
+  <a href="#is-your-face-out-there">Protect yourself</a> ·
+  <a href="#try-it-in-your-browser">Try the project</a> ·
+  <a href="#write-your-own-skill">Write a skill</a>
 </p>
+
+## This can already happen
+
+In 2024, two students [connected Meta's smart glasses to a face search site](https://www.404media.co/someone-put-facial-recognition-tech-onto-metas-smart-glasses-to-instantly-dox-strangers). Looking at a stranger could be enough to bring up their name, home address and phone number. They [tested it around campus](https://lil.law.harvard.edu/events/i-xray-lunch) and [never released it](https://docs.google.com/document/d/1iWCqmaOUKhKjcKSktIwC3NNANoFP7vPsRvcbOIup_BA/mobilebasic).
+
+1. The glasses see your face.
+2. A face search site finds other photos of you.
+3. The pages around those photos say who you are.
+
+Nobody asks you first, and you might never know.
+
+**It's easier today.** Back then, the video had to go through an Instagram live stream. Now Meta offers an official toolkit for building glasses apps, and this project runs on it.
+
+## So I stopped one step before it
+
+This project does everything up to that point: it sees people through the glasses, follows them, and notices who you look at. Then, instead of looking them up, it does something harmless.
+
+| | What could be built | This project |
+| --- | --- | --- |
+| Sees people through the glasses | Yes | Yes |
+| Notices who you look at for 2 seconds | Yes | Yes |
+| Searches for their face online | Yes | **No** |
+| Shows their name | Yes | **No** |
+| What you get instead | | An age guess like "30 to 49", or a shirt colour |
+
+**There's no name search in this code, and I won't release one.** A name in the wrong hands can get someone hurt. Pull requests that add face search, name lookup or a face database will be closed. [Meta's developer policy](https://wearables.developer.meta.com/acceptable-use-policy/) doesn't allow identifying people by their face either.
+
+## Is your face out there?
+
+If you think it is, start here:
+
+1. **Ask for the photos to be taken down.** That's what I built [Unface](https://www.unface.tech/?from=github) for. It writes the removal email to the website, based on the law where you live. It's free, with no account.
+2. **Opt out of face search sites.** PimEyes, FaceCheck.ID, Lenso.ai and Clearview AI each have their own way out. [Here's how to do each one](https://www.unface.tech/guides/opt-out-of-face-search-sites/?from=github).
+3. **Lock down your profile photos.** Limit who can see them, and don't use the same photo on every site. One match can link all your accounts.
+4. **Know the light.** Meta's glasses have a capture light on the front of the frame. If you see it and you're not comfortable, ask the wearer to stop.
+
+Is it more serious than that? These guides list free, official help by country:
+[fake or AI nudes](https://www.unface.tech/guides/fake-nudes-of-me/) ·
+[blackmail](https://www.unface.tech/guides/blackmailed-with-photos/) ·
+[fake profiles](https://www.unface.tech/guides/fake-profile-using-my-photos/) ·
+[bullying](https://www.unface.tech/guides/cyberbullying-photos-and-posts/) ·
+[scam websites](https://www.unface.tech/guides/fake-website-has-my-photo/)
+
+---
+
+# Build with it
+
+**Test on your webcam, write a new skill in 5 lines of Python, then run it on live video from Meta Ray-Ban glasses.** You don't need to own a pair.
+
+<p align="center">
+  <img src="docs/demo.gif" alt="Numbered dots follow people in view, a ring fills around one of them, and an answer appears" width="400"><br>
+  <sub>The real thing, on a public NASA photo with the faces blurred.</sub>
+</p>
+
+> [!IMPORTANT]
+> Only guess the age of someone who has agreed to it, and tell people in the room that a camera is running. Never cover the capture light on your glasses. An age guess is how old someone *looks*: never use it to decide anything about a person.
 
 > [!NOTE]
 > **Status:** built with Meta's official glasses simulator and a webcam. I don't own the glasses, so this hasn't been tested on real ones yet. If you have a pair, [tell me how it goes](https://github.com/adilsameer/smart-glasses-lab/issues).
@@ -57,15 +113,6 @@ Finding people, following them, the 2-second look, speech and video from the gla
 - **Face blur** for the picture on the live page. It can miss faces, so check before you share anything
 - **A video renderer** that draws all of this onto footage you already have
 - **No cloud service.** Frames never leave your computer
-
-## What it will never do
-
-- Identify a person
-- Search for a face online
-- Look up names or profiles
-- Build a face database
-
-Pull requests that add any of these will be closed.
 
 ## Run it on the glasses
 
@@ -150,15 +197,6 @@ Age ranges are about 20 years wide because a single decade was right only 59% of
 
 Rules on filming and biometric data differ by place, so check yours first.
 
-## How to protect yourself
-
-Smart glasses can be turned into a name finder. Two students [showed it in 2024](https://www.404media.co/someone-put-facial-recognition-tech-onto-metas-smart-glasses-to-instantly-dox-strangers) by matching faces to photos that were already online. So the fix is mostly about your photos:
-
-1. **Opt out of face search engines.** PimEyes, FaceCheck.ID, Lenso.ai and Clearview AI each have their own way out. [Here's how to do each one](https://www.unface.tech/guides/opt-out-of-face-search-sites/).
-2. **Remove the original photos.** An opt-out only hides a search result. [Unface](https://www.unface.tech/) writes the removal email to the website for you. It's free, with no account, and it's another project of mine.
-3. **Lock down your profile photos.** Limit who can see them, and don't use the same photo on every site. One match can link all your accounts.
-4. **Know the light.** Meta's glasses have a capture light on the front of the frame. If you see it and you're not comfortable, ask the wearer to stop.
-
 ## Tests
 
 ```bash
@@ -189,7 +227,7 @@ No. This is an independent project, not affiliated with or endorsed by Meta or R
 
 The models are downloaded on first run and keep their own licences: [D-FINE](https://huggingface.co/ustc-community/dfine-medium-obj2coco) and [age-classifier-small](https://huggingface.co/tinylens/age-classifier-small) are Apache 2.0, and [YuNet](https://huggingface.co/opencv/face_detection_yunet) is MIT.
 
-Sample photos: the cat is CC0, from scikit-image. The classroom (England, 1920s) and the Apollo 11 crew (NASA) are in the public domain, from Wikimedia Commons. The font is Hanken Grotesk, under the SIL Open Font License.
+Sample photos: the cat is CC0, from scikit-image. The classroom (England, 1920s) and the Apollo 11 crew (NASA) are in the public domain, from Wikimedia Commons. The face in the top picture is [AI-made](https://commons.wikimedia.org/wiki/File:This_Person_Does_Not_Exist_example.jpg), from thispersondoesnotexist.com, and marked public domain on Wikimedia Commons. The font is Hanken Grotesk, under the SIL Open Font License.
 
 ---
 
