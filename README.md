@@ -1,7 +1,8 @@
 <h1 align="center">Smart Glasses Lab</h1>
 
 <p align="center">
-  <b>I built software that could look at a face and find out who it was. I'm not releasing it.</b><br>
+  <b>In 2024, two students made glasses that could find a stranger's name.<br>
+  I tested how easy that is today. It's easy, so I'm not releasing it.</b><br>
   This is the simple version: the same architecture, with the face search taken out.
 </p>
 
@@ -19,9 +20,11 @@
 
 ## What I built
 
-You look at someone for 2 seconds. The software picks them out of the scene, takes their face, searches for it online, and works out who they are.
+In 2024, two students [connected Meta's glasses to a face search site](https://www.404media.co/someone-put-facial-recognition-tech-onto-metas-smart-glasses-to-instantly-dox-strangers) and found strangers' names, addresses and phone numbers. They [kept their code private](https://docs.google.com/document/d/1iWCqmaOUKhKjcKSktIwC3NNANoFP7vPsRvcbOIup_BA/mobilebasic).
 
-I tested it on faces with a webcam. It worked, and that's exactly the problem.
+I wanted to know how hard it would be now, so I built my own version. You look at someone for 2 seconds. The software picks them out of the scene, takes their face, searches for it online, and works out who they are.
+
+I tested it on faces with nothing more than a webcam. It worked, and that's exactly the problem.
 
 ```mermaid
 flowchart LR
@@ -51,8 +54,6 @@ flowchart LR
 - **It can't be taken back.** Once code like this is public, nobody can delete every copy.
 - **It's too easy already.** The parts exist, and Meta now has an official toolkit for building glasses apps. I don't want to save anyone the last bit of work.
 - **It's against the rules.** [Meta's policy for glasses apps](https://wearables.developer.meta.com/acceptable-use-policy/) bans identifying people by their face, and many countries have laws about it too.
-
-I'm not the first to stop here. In 2024, two students [did this with Meta's glasses](https://www.404media.co/someone-put-facial-recognition-tech-onto-metas-smart-glasses-to-instantly-dox-strangers) and found strangers' names, addresses and phone numbers. They [kept their code private](https://docs.google.com/document/d/1iWCqmaOUKhKjcKSktIwC3NNANoFP7vPsRvcbOIup_BA/mobilebasic) as well.
 
 **Please don't ask me for the full version.** Issues that ask for it, and pull requests that add face search, name lookup or a face database, will be closed.
 
